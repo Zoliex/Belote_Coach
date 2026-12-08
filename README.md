@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="public/icon-192.png" alt="Logo L'Atelier de la Belote" width="96" height="96" style="border-radius: 20px;" />
+</p>
+
 # L'Atelier de la Belote (`Belote_Coach`)
 
 ![React 19](https://img.shields.io/badge/React-19-163F2C?logo=react&logoColor=white)

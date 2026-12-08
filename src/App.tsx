@@ -4,7 +4,6 @@ import { AcademyView } from './components/AcademyView';
 import { GameTableView } from './components/GameTableView';
 import { MentalDrillView } from './components/MentalDrillView';
 import { CheatSheetModal } from './components/CheatSheetModal';
-import { SuitIcon } from './components/SuitIcon';
 
 type ActiveTab = 'academy' | 'drills' | 'table';
 
@@ -43,14 +42,11 @@ export const App: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           {/* Logo / Title */}
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#163F2C] border border-[#D9A441]/50 flex items-center justify-center shadow-xs">
-              <div className="grid grid-cols-2 gap-0.5">
-                <SuitIcon suit="hearts" size={11} className="text-[#F26B70]" />
-                <SuitIcon suit="spades" size={11} className="text-[#FFFDF8]" />
-                <SuitIcon suit="clubs" size={11} className="text-[#FFFDF8]" />
-                <SuitIcon suit="diamonds" size={11} className="text-[#F8DF95]" />
-              </div>
-            </div>
+            <img
+              src="/icon-192.png"
+              alt="L'Atelier de la Belote"
+              className="w-10 h-10 rounded-xl border border-[#D9A441]/60 shadow-xs object-cover"
+            />
             <div>
               <span className="font-display font-bold text-lg text-[#1D1915] leading-none block">
                 L'Atelier de la Belote
