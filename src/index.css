@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+:root {
+  --bg-parchment: #f7f2e7;
+  --bg-parchment-deep: #efe7d6;
+  --surface-ivory: #fffdf8;
+  --felt-deep: #0f2d1f;
+  --felt-mid: #163f2c;
+  --felt-light: #1e523a;
+  --ink-primary: #1d1915;
+  --ink-secondary: #52483e;
+  --brass: #b07d2b;
+  --brass-bright: #d9a441;
+  --crimson: #b4232a;
+  --spade: #1a1f24;
+  --border-warm: #dfd4be;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-parchment);
+  color: var(--ink-primary);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  selection-background-color: #d9a441;
+}
+
+::selection {
+  background-color: rgba(217, 164, 65, 0.32);
+  color: var(--ink-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(29, 25, 21, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(176, 125, 43, 0.38);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(176, 125, 43, 0.62);
+}
+
+/* Authentic baize felt surface */
+.felt-table {
+  background:
+    radial-gradient(ellipse at 50% 45%, #1e543b 0%, #143b29 58%, #0c261a 100%);
+  box-shadow:
+    inset 0 2px 24px rgba(0, 0, 0, 0.45),
+    0 14px 34px -10px rgba(17, 24, 19, 0.35);
+}
+
+/* Card physical shadow and smooth motion */
+.playing-card-shadow {
+  box-shadow:
+    0 6px 14px -3px rgba(14, 18, 15, 0.28),
+    0 2px 4px -1px rgba(14, 18, 15, 0.16);
+}
+
+.playing-card-playable {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.playing-card-playable:hover {
+  transform: translateY(-12px);
+  box-shadow:
+    0 16px 26px -6px rgba(10, 15, 12, 0.42),
+    0 4px 8px -2px rgba(217, 164, 65, 0.35);
+}
+
+@keyframes cardDropIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-card-drop {
+  animation: cardDropIn 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cardShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-card-shake {
+  animation: cardShake 320ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
